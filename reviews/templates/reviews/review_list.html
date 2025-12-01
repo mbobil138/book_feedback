@@ -1,0 +1,12 @@
+{% extends "reviews/base.html" %}
+{% load  %}
+
+{% block title %}All reviews{% endblock %}
+
+{% block content %}
+<ul>
+    {% for review in reviews %}
+    <a href=""><li>{{ review.user_name }} rating:{{ review.rating }}</li></a>
+    {% endfor %}
+</ul>
+{% endblock %}

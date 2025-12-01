@@ -1,0 +1,18 @@
+{% extends "reviews/base.html" %}
+
+{% block title %}Your Review{% endblock %}
+
+    {% block content %}
+    <form action='/' method="POST">
+        {% csrf_token %}
+        <div class="form-control {% if form.user_name.errors %} errors{% endif %}">
+        {{ form.user_name.label_tag }}
+        {{ form.user_name }}
+        {{ form.user_name.errors }}
+            {{ form }}
+         </div>
+
+        <button type="submit">Send</button>
+
+    </form>
+    {% endblock %}
